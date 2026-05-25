@@ -21,7 +21,7 @@ powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 ### 2. Clona el repositorio
 
 ```bash
-git clone https://github.com/tu-usuario/mi-proyecto.git
+git clone https://github.com/ianlag93-star/Balck-Scholes.git
 cd mi-proyecto
 ```
 
