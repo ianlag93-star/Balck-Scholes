@@ -1,24 +1,74 @@
-# Calculadora Interactiva: Ecuación de Black-Scholes
+# Mi Proyecto Python
 
-Esta aplicación en Streamlit implementa el modelo de Black-Scholes para la fijación de precios de opciones financieras europeas (Call/Put), incluyendo el cálculo analítico y la visualización vectorizada de las Griegas (Delta y Gamma).
+## Requisitos
 
-## Requisitos Previos
-Se recomienda utilizar `uv` para una instalación rápida, aunque `pip` estándar también funciona.
+- [uv](https://docs.astral.sh/uv/) — gestor de paquetes y entornos para Python
 
-## Instalación y Ejecución
+## Instalación
 
-1. **Clonar el repositorio:**
-   ```bash
-   git clone [https://github.com/tu-usuario/calculadora-opciones.git](https://github.com/tu-usuario/calculadora-opciones.git)
-   cd calculadora-opciones
+### 1. Instala uv
 
-2. Crear y activar el entorno virtual:
-    uv venv
-    source .venv/bin/activate  En Linux/macOS
-    .venv\Scripts\activate     En Windows
+**Mac/Linux:**
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
 
-3. Instalar dependencias:
-    uv pip install -r requirements.txt
+**Windows:**
+```powershell
+powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
 
-4. Levantar el srvidor local:
-    streamlit run calculadora_bs.py
+### 2. Clona el repositorio
+
+```bash
+git clone https://github.com/tu-usuario/mi-proyecto.git
+cd mi-proyecto
+```
+
+### 3. Instala las dependencias
+
+```bash
+uv sync
+```
+
+Esto crea automáticamente el entorno virtual e instala exactamente las versiones definidas en `uv.lock`.
+
+### 4. Activa el entorno virtual
+
+**Mac/Linux:**
+```bash
+source .venv/bin/activate
+```
+
+**Windows:**
+```bash
+.venv\Scripts\activate
+```
+
+## Por qué uv
+
+| | `uv sync` | `pip install -r requirements.txt` |
+|---|---|---|
+| Velocidad | Muy rápido (Rust) | Lento |
+| Reproducibilidad | Exacta via `uv.lock` | Variable |
+| Entorno virtual | Automático | Manual |
+| Estándar moderno | Sí (`pyproject.toml`) | No (formato legacy) |
+
+## Estructura del proyecto
+
+```
+mi-proyecto/
+├── .venv/              # Entorno virtual (no se sube a Git)
+├── src/                # Código fuente
+├── pyproject.toml      # Configuración del proyecto y dependencias
+├── uv.lock             # Lockfile (sí se sube a Git)
+└── README.md
+```
+
+## Exportar dependencias (opcional)
+
+Si necesitas un `requirements.txt` para entornos sin uv:
+
+```bash
+uv export --format requirements-txt > requirements.txt
+```
